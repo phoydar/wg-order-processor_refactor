@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build and test output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Tool caches
+.cache/
+.eslintcache
+.jest/
+.turbo/
+.vite/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local runtime data
+tmp/
+temp/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.local.json
+*.swp

@@ -1,0 +1,30 @@
+{
+  "name": "wg-order-processor-refactor",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run start:dev --workspace @wg/order-processor-api",
+    "build": "npm run build:api",
+    "build:api": "npm run build --workspace @wg/order-processor-api",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:migrate:api": "npm run db:migrate --workspace @wg/order-processor-api",
+    "db:revert:api": "npm run db:revert --workspace @wg/order-processor-api",
+    "db:status": "docker compose ps",
+    "db:up": "docker compose up -d postgres",
+    "start:api": "npm run start --workspace @wg/order-processor-api",
+    "lint": "npm run lint:api",
+    "lint:api": "npm run lint --workspace @wg/order-processor-api",
+    "test:api": "npm run test --workspace @wg/order-processor-api"
+  },
+  "engines": {
+    "node": ">=18",
+    "npm": ">=10"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1053.0"
+  }
+}

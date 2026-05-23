@@ -1,0 +1,632 @@
+table_schema,table_name,ordinal_position,column_name,data_type,udt_name,is_nullable,column_default
+public,activity_logs,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,activity_logs,2,activity_type,USER-DEFINED,activity_type_enum,NO,
+public,activity_logs,3,entity_type,character varying,varchar,YES,
+public,activity_logs,4,entity_id,character varying,varchar,YES,
+public,activity_logs,5,user_id,character varying,varchar,YES,
+public,activity_logs,6,description,text,text,YES,
+public,activity_logs,7,metadata,jsonb,jsonb,YES,
+public,activity_logs,8,status,character varying,varchar,YES,
+public,activity_logs,9,is_error,boolean,bool,NO,false
+public,activity_logs,10,error_message,text,text,YES,
+public,activity_logs,11,created_at,timestamp with time zone,timestamptz,NO,now()
+public,activity_logs,12,updated_at,timestamp with time zone,timestamptz,NO,now()
+public,api_integration_logs,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,api_integration_logs,2,request_type,character varying,varchar,NO,
+public,api_integration_logs,3,api_integration_name,character varying,varchar,NO,
+public,api_integration_logs,4,log_type,character varying,varchar,NO,
+public,api_integration_logs,5,request_url,text,text,YES,
+public,api_integration_logs,6,request_body,text,text,YES,
+public,api_integration_logs,7,response_status,character varying,varchar,YES,
+public,api_integration_logs,8,response_body,text,text,YES,
+public,api_integration_logs,9,error_found,boolean,bool,NO,false
+public,api_integration_logs,10,error_message,text,text,YES,
+public,api_integration_logs,11,created_date_time,timestamp without time zone,timestamp,NO,now()
+public,app_configurations,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,app_configurations,2,config_key,character varying,varchar,NO,
+public,app_configurations,3,config_value,text,text,NO,
+public,app_configurations,4,config_type,character varying,varchar,NO,'string'::character varying
+public,app_configurations,5,description,text,text,YES,
+public,app_configurations,6,is_sensitive,boolean,bool,NO,false
+public,app_configurations,7,updated_by,character varying,varchar,YES,
+public,app_configurations,8,created_at,timestamp without time zone,timestamp,NO,now()
+public,app_configurations,9,updated_at,timestamp without time zone,timestamp,NO,now()
+public,customers,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,customers,2,customer_code,character varying,varchar,NO,
+public,customers,3,name,character varying,varchar,NO,
+public,customers,4,status,boolean,bool,NO,
+public,customers,5,external_id,character varying,varchar,YES,
+public,customers,6,email,character varying,varchar,YES,
+public,customers,7,phone,character varying,varchar,YES,
+public,customers,8,created_date,timestamp without time zone,timestamp,NO,now()
+public,customers,9,updated_date,timestamp without time zone,timestamp,NO,now()
+public,daily_shipment_metrics,1,ship_date,date,date,YES,
+public,daily_shipment_metrics,2,job_number,character varying,varchar,YES,
+public,daily_shipment_metrics,3,customer_code,character varying,varchar,YES,
+public,daily_shipment_metrics,4,customer_name,character varying,varchar,YES,
+public,daily_shipment_metrics,5,job_status,character varying,varchar,YES,
+public,daily_shipment_metrics,6,carrier_alias,character varying,varchar,YES,
+public,daily_shipment_metrics,7,shipment_count,bigint,int8,YES,
+public,gov_docs_pricing,1,id,integer,int4,NO,nextval('gov_docs_pricing_id_seq'::regclass)
+public,gov_docs_pricing,2,size,character varying,varchar,YES,
+public,gov_docs_pricing,3,media,character varying,varchar,YES,
+public,gov_docs_pricing,4,price,numeric,numeric,NO,
+public,gov_docs_pricing,5,item_type,text,text,NO,
+public,gov_docs_pricing,6,description,character varying,varchar,NO,
+public,gov_docs_pricing,7,created_date,timestamp with time zone,timestamptz,NO,
+public,gov_docs_pricing,8,updated_date,timestamp with time zone,timestamptz,NO,
+public,gov_docs_pricing,9,unit_thickness,numeric,numeric,YES,
+public,gov_docs_pricing,10,unit_weight,numeric,numeric,YES,
+public,gov_docs_pricing,11,color_requirement,character varying,varchar,YES,
+public,gov_docs_pricing,12,status,character varying,varchar,YES,'active'::character varying
+public,gov_docs_skus,1,id,integer,int4,NO,nextval('gov_docs_skus_id_seq'::regclass)
+public,gov_docs_skus,2,sku,character varying,varchar,NO,
+public,gov_docs_skus,3,product_name,character varying,varchar,NO,
+public,gov_docs_skus,4,material,character varying,varchar,YES,
+public,gov_docs_skus,5,format,character varying,varchar,YES,
+public,gov_docs_skus,6,page_count,integer,int4,YES,
+public,gov_docs_skus,7,sheet_count,integer,int4,YES,
+public,gov_docs_skus,8,color_requirement,character varying,varchar,YES,
+public,gov_docs_skus,9,size,character varying,varchar,YES,
+public,gov_docs_skus,10,weight,numeric,numeric,YES,
+public,gov_docs_skus,11,unit_weight,numeric,numeric,YES,
+public,gov_docs_skus,12,unit_price,numeric,numeric,YES,
+public,gov_docs_skus,13,status,character varying,varchar,YES,
+public,gov_docs_skus,14,is_duplex,boolean,bool,YES,
+public,gov_docs_skus,15,created_at,timestamp without time zone,timestamp,NO,now()
+public,gov_docs_skus,16,updated_at,timestamp without time zone,timestamp,NO,now()
+public,gov_docs_skus,17,unit_thickness,numeric,numeric,YES,
+public,gov_docs_skus,18,total_thickness,numeric,numeric,YES,
+public,invoice_items,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,invoice_items,2,job_number,character varying,varchar,NO,
+public,invoice_items,3,sales_order_number,character varying,varchar,NO,
+public,invoice_items,4,order_type,character varying,varchar,NO,
+public,invoice_items,5,date_order_placed,timestamp without time zone,timestamp,NO,
+public,invoice_items,6,date_order_closed,timestamp without time zone,timestamp,NO,
+public,invoice_items,7,date_last_shipment,timestamp without time zone,timestamp,NO,
+public,invoice_items,8,carrier,character varying,varchar,NO,
+public,invoice_items,9,third_party_account_number,character varying,varchar,YES,
+public,invoice_items,10,product_sku,character varying,varchar,NO,
+public,invoice_items,11,product_name,character varying,varchar,NO,
+public,invoice_items,12,poster_size,character varying,varchar,NO,
+public,invoice_items,13,product_item_type,USER-DEFINED,invoice_items_product_item_type_enum,NO,
+public,invoice_items,14,qty_ordered,integer,int4,NO,
+public,invoice_items,15,qty_shipped,integer,int4,NO,
+public,invoice_items,16,sheets,integer,int4,NO,
+public,invoice_items,17,price_unit,numeric,numeric,NO,
+public,invoice_items,18,price_extended,numeric,numeric,NO,
+public,invoice_items,19,is_duplex,boolean,bool,NO,
+public,invoice_items,20,shipment_actual_cost,numeric,numeric,NO,
+public,invoice_items,21,net_shipping_cost,numeric,numeric,NO,
+public,invoice_items,22,shipping_adjustments,numeric,numeric,NO,
+public,invoice_items,23,created_at,timestamp without time zone,timestamp,NO,now()
+public,invoice_items,24,updated_at,timestamp without time zone,timestamp,NO,now()
+public,invoice_items,25,postback_file_name,character varying,varchar,YES,
+public,invoice_items,26,insert_method,USER-DEFINED,invoice_items_insert_method_enum,YES,
+public,invoice_items,27,version,character varying,varchar,YES,
+public,job_items,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,job_items,2,job_number,character varying,varchar,NO,
+public,job_items,3,part,character varying,varchar,NO,
+public,job_items,4,size,character varying,varchar,NO,
+public,job_items,5,media,character varying,varchar,NO,
+public,job_items,6,quantity,integer,int4,NO,
+public,job_items,7,large_quantity,integer,int4,NO,0
+public,job_items,8,daily_quantity,integer,int4,NO,0
+public,job_items,9,update_quantity,integer,int4,NO,0
+public,job_items,10,sheet_count,integer,int4,NO,
+public,job_items,11,pages,integer,int4,NO,
+public,job_items,12,is_duplex,boolean,bool,NO,false
+public,job_items,13,press,character varying,varchar,YES,
+public,job_items,14,pace_item_template,character varying,varchar,YES,
+public,job_items,15,created_date,timestamp without time zone,timestamp,NO,now()
+public,job_items,16,updated_date,timestamp without time zone,timestamp,NO,now()
+public,job_items,17,sku,character varying,varchar,YES,
+public,job_parts,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,job_parts,2,job_number,character varying,varchar,NO,
+public,job_parts,4,item_template,character varying,varchar,NO,
+public,job_parts,5,description,character varying,varchar,NO,
+public,job_parts,6,qty_ordered,integer,int4,NO,
+public,job_parts,7,num_sigs,integer,int4,YES,
+public,job_parts,8,press,character varying,varchar,NO,
+public,job_parts,9,format,character varying,varchar,NO,
+public,job_parts,10,finished_size,character varying,varchar,NO,
+public,job_parts,11,production_status,character varying,varchar,NO,
+public,job_parts,12,is_processed,boolean,bool,NO,false
+public,job_parts,13,created_date,timestamp without time zone,timestamp,NO,now()
+public,job_parts,14,updated_date,timestamp without time zone,timestamp,NO,now()
+public,job_parts,15,product_sku,character varying,varchar,YES,
+public,job_parts,18,part_number,character varying,varchar,YES,
+public,job_sequences,1,id,integer,int4,NO,nextval('job_sequences_id_seq'::regclass)
+public,job_sequences,2,current_sequence,integer,int4,NO,
+public,job_sequences,3,updated_at,timestamp without time zone,timestamp,NO,
+public,job_shipping_summaries,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,job_shipping_summaries,2,job_number,character varying,varchar,NO,
+public,job_shipping_summaries,3,shipping_method,character varying,varchar,NO,
+public,job_shipping_summaries,4,quantity,integer,int4,NO,
+public,job_shipping_summaries,5,daily_quantity,integer,int4,NO,0
+public,job_shipping_summaries,6,large_quantity,integer,int4,NO,0
+public,job_shipping_summaries,7,update_quantity,integer,int4,YES,0
+public,job_shipping_summaries,8,created_date,timestamp without time zone,timestamp,NO,now()
+public,job_shipping_summaries,9,updated_date,timestamp without time zone,timestamp,NO,now()
+public,jobs,1,job_number,character varying,varchar,NO,
+public,jobs,2,source_file_name,character varying,varchar,NO,
+public,jobs,3,customer_code,character varying,varchar,NO,
+public,jobs,4,erp_system,USER-DEFINED,jobs_erp_system_enum,NO,
+public,jobs,5,status,character varying,varchar,NO,'pending'::character varying
+public,jobs,6,submission_count,integer,int4,NO,1
+public,jobs,7,isReadyForProduction,boolean,bool,NO,false
+public,jobs,8,created_date,timestamp without time zone,timestamp,NO,now()
+public,jobs,9,updated_date,timestamp without time zone,timestamp,NO,now()
+public,jobs,10,errors,text,text,YES,
+public,jobs,11,total_buckets,integer,int4,YES,
+public,jobs,12,processed_buckets,integer,int4,YES,0
+public,jobs,13,currently_processing_bucket,character varying,varchar,YES,
+public,jobs,14,is_test,boolean,bool,NO,false
+public,jobs,15,submission_date,timestamp without time zone,timestamp,YES,
+public,jobs,16,completed_date,timestamp without time zone,timestamp,YES,
+public,jobs,17,event_fee,numeric,numeric,YES,
+public,migrations,1,id,integer,int4,NO,nextval('migrations_id_seq'::regclass)
+public,migrations,2,timestamp,bigint,int8,NO,
+public,migrations,3,name,character varying,varchar,NO,
+public,order_assets,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,order_assets,2,orderId,character varying,varchar,NO,
+public,order_assets,3,sku,character varying,varchar,NO,
+public,order_assets,4,status,USER-DEFINED,order_assets_status_enum,NO,'PENDING'::order_assets_status_enum
+public,order_assets,6,s3Key,character varying,varchar,YES,
+public,order_assets,13,processing_attempt_id,character varying,varchar,YES,
+public,order_assets,14,error_message,character varying,varchar,YES,
+public,order_assets,15,asset_url,character varying,varchar,YES,
+public,order_assets,16,created_at,timestamp without time zone,timestamp,NO,now()
+public,order_assets,17,updated_at,timestamp without time zone,timestamp,NO,now()
+public,order_assets,18,uploaded_at,timestamp without time zone,timestamp,YES,
+public,order_assets,19,verified_at,timestamp without time zone,timestamp,YES,
+public,order_headers,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,order_headers,2,file_name,character varying,varchar,NO,
+public,order_headers,3,customer_code,character varying,varchar,NO,'GOVDOCS'::character varying
+public,order_headers,4,job_number,character varying,varchar,YES,
+public,order_headers,5,raw_data,jsonb,jsonb,NO,
+public,order_headers,6,uploaded_at,timestamp without time zone,timestamp,NO,now()
+public,order_headers,7,processed_at,timestamp without time zone,timestamp,YES,
+public,order_headers,8,is_processed,boolean,bool,NO,false
+public,order_headers,9,job_id,character varying,varchar,YES,
+public,order_lines,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,order_lines,2,description,character varying,varchar,NO,
+public,order_lines,3,component_sku,character varying,varchar,NO,
+public,order_lines,4,lineNumber,character varying,varchar,NO,
+public,order_lines,5,quantity,integer,int4,NO,
+public,order_lines,6,weight,numeric,numeric,NO,
+public,order_lines,7,type,character varying,varchar,NO,
+public,order_lines,8,finishedSize,character varying,varchar,YES,
+public,order_lines,9,material,character varying,varchar,YES,
+public,order_lines,10,sales_order_number,character varying,varchar,NO,
+public,order_lines,11,sku_data,json,json,YES,
+public,order_lines,12,meta_data,jsonb,jsonb,YES,
+public,order_lines,13,is_test,boolean,bool,NO,false
+public,order_lines,14,created_at,timestamp without time zone,timestamp,NO,now()
+public,order_lines,15,updated_at,timestamp without time zone,timestamp,NO,now()
+public,order_versions,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,order_versions,2,version_identifier,character varying,varchar,NO,
+public,order_versions,3,version_number,integer,int4,NO,
+public,order_versions,4,total_orders_in_version,integer,int4,NO,
+public,order_versions,5,total_items_in_version,integer,int4,NO,
+public,order_versions,6,unique_sales_order_count,integer,int4,NO,
+public,order_versions,7,job_number,character varying,varchar,NO,
+public,order_versions,8,is_test,boolean,bool,NO,false
+public,order_versions,9,created_date,timestamp without time zone,timestamp,NO,now()
+public,order_versions,10,updated_date,timestamp without time zone,timestamp,NO,now()
+public,order_versions,11,sales_order_number,character varying,varchar,NO,
+public,pace_item_templates,1,code,character varying,varchar,NO,
+public,pace_item_templates,2,identifier,character varying,varchar,YES,
+public,pace_item_templates,3,description,character varying,varchar,NO,
+public,pace_item_templates,4,customer,character varying,varchar,NO,
+public,pace_item_templates,5,sales_category,integer,int4,NO,
+public,pace_item_templates,6,min_qty,numeric,numeric,YES,
+public,pace_item_templates,7,max_qty,numeric,numeric,YES,
+public,pace_item_templates,8,press,character varying,varchar,YES,
+public,pace_item_templates,9,media,character varying,varchar,YES,
+public,pace_item_templates,10,size,character varying,varchar,YES,
+public,pace_item_templates,11,format,character varying,varchar,YES,
+public,pace_item_templates,12,status,character varying,varchar,YES,
+public,pace_item_templates,13,created_date,timestamp without time zone,timestamp,NO,now()
+public,pace_item_templates,14,updated_date,timestamp without time zone,timestamp,NO,now()
+public,permissions,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,permissions,2,name,character varying,varchar,YES,
+public,permissions,3,description,character varying,varchar,YES,
+public,permissions,4,isActive,boolean,bool,NO,true
+public,permissions,5,createdAt,timestamp without time zone,timestamp,NO,now()
+public,permissions,6,updatedAt,timestamp without time zone,timestamp,NO,now()
+public,postback_files,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,postback_files,2,customer_id,character varying,varchar,NO,'GOVDOCS'::character varying
+public,postback_files,3,file_path,character varying,varchar,NO,
+public,postback_files,4,created_at,timestamp without time zone,timestamp,NO,now()
+public,postback_files,5,status,USER-DEFINED,postback_files_status_enum,NO,'PENDING'::postback_files_status_enum
+public,postback_files,6,row_count,integer,int4,NO,0
+public,postback_files,7,sales_order_count,integer,int4,NO,0
+public,return_reasons,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,return_reasons,2,reason_text,character varying,varchar,NO,
+public,return_reasons,3,category,character varying,varchar,YES,
+public,return_reasons,4,is_active,boolean,bool,NO,true
+public,return_reasons,5,is_predefined,boolean,bool,NO,false
+public,return_reasons,6,usage_count,integer,int4,NO,0
+public,return_reasons,7,created_by,character varying,varchar,YES,
+public,return_reasons,8,created_date,timestamp without time zone,timestamp,NO,now()
+public,return_reasons,9,last_used_date,timestamp without time zone,timestamp,YES,
+public,returns,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,returns,2,sales_order_number,character varying,varchar,NO,
+public,returns,3,return_reason,character varying,varchar,NO,
+public,returns,4,return_date,timestamp without time zone,timestamp,NO,
+public,returns,5,processed_by,character varying,varchar,NO,
+public,returns,6,invoice_number,character varying,varchar,YES,
+public,returns,7,carrier,character varying,varchar,YES,
+public,returns,8,created_date,timestamp without time zone,timestamp,NO,now()
+public,returns,9,updated_date,timestamp without time zone,timestamp,NO,now()
+public,returns,10,report_status,USER-DEFINED,returns_report_status_enum,NO,'pending'::returns_report_status_enum
+public,returns,11,report_date,timestamp without time zone,timestamp,YES,
+public,role_permissions,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,role_permissions,2,role,character varying,varchar,NO,
+public,role_permissions,3,permission,character varying,varchar,NO,
+public,role_permissions,4,createdAt,timestamp without time zone,timestamp,NO,now()
+public,sales_order_errors,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,sales_order_errors,2,sales_order_id,uuid,uuid,YES,
+public,sales_order_errors,3,error_type,character varying,varchar,NO,
+public,sales_order_errors,4,department,character varying,varchar,NO,
+public,sales_order_errors,5,description,text,text,NO,
+public,sales_order_errors,6,severity,character varying,varchar,NO,'medium'::character varying
+public,sales_order_errors,7,root_cause,text,text,YES,
+public,sales_order_errors,8,corrective_action,text,text,YES,
+public,sales_order_errors,9,reported_by,character varying,varchar,NO,
+public,sales_order_errors,10,reported_by_id,uuid,uuid,NO,
+public,sales_order_errors,11,responsible_party,character varying,varchar,YES,
+public,sales_order_errors,12,occurred_at,timestamp without time zone,timestamp,NO,now()
+public,sales_order_errors,13,resolved,boolean,bool,NO,false
+public,sales_order_errors,14,resolved_at,timestamp without time zone,timestamp,YES,
+public,sales_order_errors,15,resolved_by,character varying,varchar,YES,
+public,sales_order_errors,16,created_at,timestamp without time zone,timestamp,NO,now()
+public,sales_order_errors,17,updated_at,timestamp without time zone,timestamp,NO,now()
+public,sales_order_errors,18,affected_order_count,integer,int4,NO,1
+public,sales_order_errors,19,batch_identifier,character varying,varchar,YES,
+public,sales_orders,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,sales_orders,2,job_number,character varying,varchar,NO,
+public,sales_orders,3,sales_order_number,character varying,varchar,NO,
+public,sales_orders,4,source_order_id,character varying,varchar,YES,
+public,sales_orders,5,status,character varying,varchar,NO,
+public,sales_orders,6,created_date,timestamp without time zone,timestamp,NO,now()
+public,sales_orders,7,updated_date,timestamp without time zone,timestamp,NO,now()
+public,sales_orders,8,customer_code,character varying,varchar,NO,
+public,sales_orders,9,ship_via,character varying,varchar,NO,
+public,sales_orders,10,shipping_addressee,character varying,varchar,NO,
+public,sales_orders,11,shipping_attention,character varying,varchar,YES,
+public,sales_orders,12,shipping_address_1,character varying,varchar,NO,
+public,sales_orders,13,shipping_address_2,character varying,varchar,YES,
+public,sales_orders,14,shipping_city,character varying,varchar,NO,
+public,sales_orders,15,shipping_state_province,character varying,varchar,NO,
+public,sales_orders,16,shipping_zip,character varying,varchar,NO,
+public,sales_orders,17,shipping_country,character varying,varchar,NO,
+public,sales_orders,18,shipping_phone,character varying,varchar,YES,
+public,sales_orders,19,transaction_name,character varying,varchar,YES,
+public,sales_orders,20,third_party_account_number,character varying,varchar,YES,
+public,sales_orders,21,shipping_cost,numeric,numeric,YES,
+public,sales_orders,22,net_shipping_cost,numeric,numeric,YES,
+public,sales_orders,23,shipping_adjustments,numeric,numeric,YES,
+public,sales_orders,24,shipping_adjustment_details,jsonb,jsonb,YES,
+public,sales_orders,25,packageLabelId,character varying,varchar,NO,
+public,sales_orders,26,poster_check_enabled,character varying,varchar,YES,
+public,sales_orders,27,tracking_number,character varying,varchar,YES,
+public,sales_orders,28,poster_check_code,character varying,varchar,YES,
+public,sales_orders,29,custom_form,character varying,varchar,YES,
+public,sales_orders,30,order_header_id,uuid,uuid,NO,
+public,sales_orders,31,wall_number,integer,int4,YES,
+public,sales_orders,32,is_test,boolean,bool,NO,false
+public,sales_orders,33,weight,numeric,numeric,YES,
+public,sales_orders,34,dimensional_weight,numeric,numeric,YES,
+public,sales_orders,35,billable_weight,numeric,numeric,YES,
+public,sales_orders,36,ship_date,timestamp without time zone,timestamp,YES,
+public,sales_orders,37,transaction_id,character varying,varchar,YES,
+public,sales_orders,38,insert_method,character varying,varchar,YES,
+public,sales_orders,39,version,character varying,varchar,YES,
+public,sales_orders,40,invoiced,boolean,bool,YES,false
+public,sales_orders,41,cancelled_at,timestamp without time zone,timestamp,YES,
+public,sales_orders,42,cancelled_by,character varying,varchar,YES,
+public,sales_orders,43,cancellation_reason,text,text,YES,
+public,shipments,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,shipments,2,shipment_id,character varying,varchar,YES,
+public,shipments,3,job_number,character varying,varchar,NO,
+public,shipments,4,sales_order_number,character varying,varchar,NO,
+public,shipments,5,tracking_number,character varying,varchar,NO,
+public,shipments,6,carrier_service,character varying,varchar,NO,
+public,shipments,7,carrier_alias,character varying,varchar,NO,
+public,shipments,8,published_cost,numeric,numeric,NO,'0'::numeric
+public,shipments,9,negotiated_cost,numeric,numeric,YES,0
+public,shipments,10,incentives,numeric,numeric,NO,'0'::numeric
+public,shipments,11,ship_date,timestamp with time zone,timestamptz,NO,
+public,shipments,12,source,USER-DEFINED,shipments_source_enum,NO,
+public,shipments,13,address_to,jsonb,jsonb,NO,
+public,shipments,14,wall_data,jsonb,jsonb,YES,
+public,shipments,15,source_data,jsonb,jsonb,NO,
+public,shipments,16,created_date,timestamp without time zone,timestamp,NO,now()
+public,shipments,17,updated_date,timestamp without time zone,timestamp,NO,now()
+public,shipments,18,shipping_charges,character varying,varchar,YES,
+public,shipments,19,carrier_code,character varying,varchar,YES,
+public,shipping_audit_logs,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,shipping_audit_logs,2,sales_order_number,character varying,varchar,NO,
+public,shipping_audit_logs,3,job_number,character varying,varchar,YES,
+public,shipping_audit_logs,4,shipment_id,character varying,varchar,YES,
+public,shipping_audit_logs,5,tracking_number,character varying,varchar,YES,
+public,shipping_audit_logs,6,audit_type,USER-DEFINED,shipping_audit_logs_audit_type_enum,NO,
+public,shipping_audit_logs,7,field_name,character varying,varchar,NO,
+public,shipping_audit_logs,8,old_value,text,text,YES,
+public,shipping_audit_logs,9,new_value,text,text,YES,
+public,shipping_audit_logs,10,change_reason,character varying,varchar,YES,
+public,shipping_audit_logs,11,metadata,jsonb,jsonb,YES,
+public,shipping_audit_logs,12,changed_by,character varying,varchar,YES,
+public,shipping_audit_logs,13,changed_at,timestamp without time zone,timestamp,NO,now()
+public,shipping_audit_logs,14,source_system,character varying,varchar,YES,
+public,siteflow_batches,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,siteflow_batches,2,batch_id,character varying,varchar,NO,
+public,siteflow_batches,3,job_number,character varying,varchar,YES,
+public,siteflow_batches,4,isClosed,boolean,bool,NO,false
+public,siteflow_batches,5,created_date,timestamp without time zone,timestamp,NO,now()
+public,siteflow_batches,6,updated_date,timestamp without time zone,timestamp,NO,now()
+public,siteflow_batches,7,batch_number,integer,int4,NO,
+public,siteflow_batches,8,bucket_id,character varying,varchar,YES,
+public,siteflow_batches,9,isReprint,boolean,bool,NO,false
+public,siteflow_batches,10,batch_data,jsonb,jsonb,NO,
+public,siteflow_batches,11,paceProcessed,boolean,bool,NO,false
+public,siteflow_batches,12,pacePartNumber,integer,int4,YES,
+public,siteflow_batches,13,jobPartNumber,integer,int4,YES,
+public,siteflow_batches,14,status,USER-DEFINED,siteflow_batches_status_enum,YES,
+public,siteflow_batches,15,main_batch_id,character varying,varchar,YES,
+public,siteflow_buckets,1,_id,character varying,varchar,NO,
+public,siteflow_buckets,2,hash,character varying,varchar,NO,
+public,siteflow_buckets,3,accountId,character varying,varchar,NO,
+public,siteflow_buckets,4,batchRuleId,character varying,varchar,NO,
+public,siteflow_buckets,5,productId,character varying,varchar,NO,
+public,siteflow_buckets,6,name,character varying,varchar,NO,
+public,siteflow_buckets,7,batchBy,json,json,NO,
+public,siteflow_buckets,8,closeDate,timestamp without time zone,timestamp,YES,
+public,siteflow_buckets,9,exact,boolean,bool,YES,
+public,siteflow_buckets,10,multiProductBatching,boolean,bool,YES,
+public,siteflow_buckets,11,threshold,integer,int4,YES,
+public,siteflow_buckets,12,maxThreshold,integer,int4,YES,
+public,siteflow_buckets,13,quantity,integer,int4,YES,
+public,siteflow_buckets,14,itemCount,integer,int4,NO,
+public,siteflow_buckets,15,jobCount,integer,int4,NO,
+public,siteflow_buckets,16,closed,timestamp without time zone,timestamp,YES,
+public,siteflow_buckets,17,batch_ids,text,text,YES,
+public,siteflow_buckets,18,itemsUpdatedAt,timestamp without time zone,timestamp,NO,
+public,siteflow_buckets,19,aggregations,json,json,NO,
+public,siteflow_buckets,20,createdAt,timestamp without time zone,timestamp,NO,
+public,siteflow_buckets,21,updatedAt,timestamp without time zone,timestamp,NO,
+public,siteflow_buckets,22,__v,integer,int4,NO,
+public,siteflow_buckets,23,job_number,character varying,varchar,YES,
+public,siteflow_orders,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,siteflow_orders,2,sales_order_number,character varying,varchar,NO,
+public,siteflow_orders,3,source_order_id,character varying,varchar,YES,
+public,siteflow_orders,4,order_data,jsonb,jsonb,NO,
+public,siteflow_orders,5,submission_response,jsonb,jsonb,YES,
+public,siteflow_orders,6,status,character varying,varchar,NO,'PENDING'::character varying
+public,siteflow_orders,7,created_date,timestamp without time zone,timestamp,NO,now()
+public,siteflow_orders,8,updated_date,timestamp without time zone,timestamp,NO,now()
+public,siteflow_orders,9,error_message,character varying,varchar,YES,
+public,siteflow_orders,10,siteflow_order_id,character varying,varchar,YES,
+public,siteflow_orders,11,job_number,character varying,varchar,YES,
+public,siteflow_orders,12,batch_id,uuid,uuid,YES,
+public,siteflow_orders,13,main_batch_number,character varying,varchar,YES,
+public,siteflow_orders,14,version,character varying,varchar,YES,'01'::character varying
+public,siteflow_orders,15,is_test,boolean,bool,NO,false
+public,siteflow_orders,16,full_order_data,jsonb,jsonb,YES,
+public,siteflow_webhook_events,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,siteflow_webhook_events,2,event_type,character varying,varchar,NO,
+public,siteflow_webhook_events,3,raw_data,jsonb,jsonb,NO,
+public,siteflow_webhook_events,4,created_at,timestamp without time zone,timestamp,NO,now()
+public,update_orders,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,update_orders,2,sales_order_number,character varying,varchar,NO,
+public,update_orders,3,job_number,character varying,varchar,YES,
+public,update_orders,5,status,character varying,varchar,NO,'pending'::character varying
+public,update_orders,6,created_date,timestamp without time zone,timestamp,NO,now()
+public,update_orders,7,updated_date,timestamp without time zone,timestamp,NO,now()
+public,update_orders,8,ship_via,character varying,varchar,NO,
+public,update_orders,9,shipping_addressee,character varying,varchar,NO,
+public,update_orders,10,shipping_attention,character varying,varchar,YES,
+public,update_orders,11,shipping_address_1,character varying,varchar,NO,
+public,update_orders,12,shipping_address_2,character varying,varchar,YES,
+public,update_orders,13,shipping_city,character varying,varchar,NO,
+public,update_orders,14,shipping_state_province,character varying,varchar,NO,
+public,update_orders,15,shipping_zip,character varying,varchar,NO,
+public,update_orders,16,shipping_country,character varying,varchar,NO,
+public,update_orders,17,shipping_phone,character varying,varchar,YES,
+public,update_orders,18,transaction_name,character varying,varchar,YES,
+public,update_orders,19,third_party_account_number,character varying,varchar,YES,
+public,update_orders,20,package_label_id,character varying,varchar,NO,
+public,update_orders,21,poster_check_enabled,character varying,varchar,YES,
+public,update_orders,22,tracking_number,character varying,varchar,YES,
+public,update_orders,23,poster_check_code,character varying,varchar,YES,
+public,update_orders,24,custom_form,character varying,varchar,NO,'Update'::character varying
+public,update_orders,25,is_test,boolean,bool,NO,false
+public,update_orders,26,weight,numeric,numeric,YES,
+public,update_orders,27,transaction_id,character varying,varchar,YES,
+public,update_orders,28,insert_method,character varying,varchar,YES,
+public,update_orders,29,version,character varying,varchar,YES,
+public,update_orders,30,cass_verified,boolean,bool,YES,
+public,update_orders,31,is_selected,boolean,bool,NO,false
+public,update_orders,32,selected_by,character varying,varchar,YES,
+public,update_orders,33,selected_at,timestamp without time zone,timestamp,YES,
+public,update_orders,34,carrier_label_error,boolean,bool,NO,false
+public,ups_invoices,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,ups_invoices,2,account_number,character varying,varchar,NO,
+public,ups_invoices,3,invoice_number,character varying,varchar,NO,
+public,ups_invoices,4,invoice_date,date,date,NO,
+public,ups_invoices,5,tracking_number,character varying,varchar,YES,
+public,ups_invoices,6,adjustment,character varying,varchar,YES,
+public,ups_invoices,7,pickup_number,character varying,varchar,YES,
+public,ups_invoices,8,pickup_record_number,character varying,varchar,YES,
+public,ups_invoices,9,original_address,text,text,YES,
+public,ups_invoices,10,corrected_address,text,text,YES,
+public,ups_invoices,11,reference_number_1,character varying,varchar,YES,
+public,ups_invoices,12,reference_number_2,character varying,varchar,YES,
+public,ups_invoices,13,reference_number_3,character varying,varchar,YES,
+public,ups_invoices,14,reference_number_4,character varying,varchar,YES,
+public,ups_invoices,15,reference_number_5,character varying,varchar,YES,
+public,ups_invoices,16,zone,character varying,varchar,YES,
+public,ups_invoices,17,service_type,character varying,varchar,YES,
+public,ups_invoices,18,shipping_system,character varying,varchar,YES,
+public,ups_invoices,19,published_charge,numeric,numeric,YES,
+public,ups_invoices,20,incentives,numeric,numeric,YES,
+public,ups_invoices,21,net_amount_due,numeric,numeric,YES,
+public,ups_invoices,22,customer_id,uuid,uuid,YES,
+public,ups_invoices,23,created_date,timestamp without time zone,timestamp,NO,now()
+public,ups_invoices,24,updated_date,timestamp without time zone,timestamp,NO,now()
+public,ups_invoices,25,acknowledged,boolean,bool,YES,false
+public,users,1,id,uuid,uuid,NO,uuid_generate_v4()
+public,users,2,username,character varying,varchar,NO,
+public,users,3,password,character varying,varchar,NO,
+public,users,5,firstName,character varying,varchar,YES,
+public,users,6,lastName,character varying,varchar,YES,
+public,users,7,email,character varying,varchar,YES,
+public,users,8,isActive,boolean,bool,NO,true
+public,users,9,createdAt,timestamp without time zone,timestamp,NO,now()
+public,users,10,updatedAt,timestamp without time zone,timestamp,NO,now()
+public,users,11,roles,text,text,NO,'customer'::text
+public,users,12,customer_id,uuid,uuid,YES,
+public,vw_freight_details_tab_view_v2,1,Job Number,character varying,varchar,YES,
+public,vw_freight_details_tab_view_v2,2,Sales Order Number,character varying,varchar,YES,
+public,vw_freight_details_tab_view_v2,3,Order Type,character varying,varchar,YES,
+public,vw_freight_details_tab_view_v2,4,Date Order Placed,text,text,YES,
+public,vw_freight_details_tab_view_v2,5,Date Order Closed,text,text,YES,
+public,vw_freight_details_tab_view_v2,6,Carrier,character varying,varchar,YES,
+public,vw_freight_details_tab_view_v2,7,Shipping Actual Cost,numeric,numeric,YES,
+public,vw_freight_details_tab_view_v2,8,Original Shipping Actual Cost,numeric,numeric,YES,
+public,vw_freight_details_tab_view_v2,9,Original Net Shipping Cost,numeric,numeric,YES,
+public,vw_freight_details_tab_view_v2,10,Markup %,numeric,numeric,YES,
+public,vw_freight_details_tab_view_v2,11,Third Party Account #,character varying,varchar,YES,
+public,vw_freight_details_tab_view_v2,12,Tracking Number,character varying,varchar,YES,
+public,vw_full_order_details_w_shipment,1,Job Number,character varying,varchar,YES,
+public,vw_full_order_details_w_shipment,2,Sales Order #,text,text,YES,
+public,vw_full_order_details_w_shipment,3,Item,text,text,YES,
+public,vw_full_order_details_w_shipment,4,SKU,text,text,YES,
+public,vw_full_order_details_w_shipment,5,Size,text,text,YES,
+public,vw_full_order_details_w_shipment,6,Media,text,text,YES,
+public,vw_full_order_details_w_shipment,7,Quantity,text,text,YES,
+public,vw_full_order_details_w_shipment,8,Ship Via,text,text,YES,
+public,vw_full_order_details_w_shipment,9,Shipping Addressee,text,text,YES,
+public,vw_full_order_details_w_shipment,10,Shipping Attention,text,text,YES,
+public,vw_full_order_details_w_shipment,11,Shipping Address 1,text,text,YES,
+public,vw_full_order_details_w_shipment,12,Shipping Address 2,text,text,YES,
+public,vw_full_order_details_w_shipment,13,Shipping City,text,text,YES,
+public,vw_full_order_details_w_shipment,14,Shipping State/Province,text,text,YES,
+public,vw_full_order_details_w_shipment,15,Shipping Zip,text,text,YES,
+public,vw_full_order_details_w_shipment,16,Shipping Country,text,text,YES,
+public,vw_full_order_details_w_shipment,17,Shipping Phone,text,text,YES,
+public,vw_full_order_details_w_shipment,18,Transaction : Name (Internal Only),text,text,YES,
+public,vw_full_order_details_w_shipment,19,3rd Party Account #,text,text,YES,
+public,vw_full_order_details_w_shipment,20,Package Label ID,text,text,YES,
+public,vw_full_order_details_w_shipment,21,Poster Check Enabeled,text,text,YES,
+public,vw_full_order_details_w_shipment,22,Tracking Number,character varying,varchar,YES,
+public,vw_full_order_details_w_shipment,23,Poster Check Code,character varying,varchar,YES,
+public,vw_full_order_details_w_shipment,24,Transaction ID,text,text,YES,
+public,vw_full_order_details_w_shipment,25,Weight,text,text,YES,
+public,vw_full_order_details_w_shipment,26,Custom Item Type (Internal Only),text,text,YES,
+public,vw_full_order_details_w_shipment,27,Custom Service Type (Internal Only),text,text,YES,
+public,vw_full_order_details_w_shipment,28,Custom Form,text,text,YES,
+public,vw_full_order_details_w_shipment,29,published_cost,numeric,numeric,YES,
+public,vw_full_order_details_w_shipment,30,negotiated_cost,numeric,numeric,YES,
+public,vw_full_order_details_w_shipment,31,carrier_alias,character varying,varchar,YES,
+public,vw_full_order_details_w_shipment,32,carrier_service,character varying,varchar,YES,
+public,vw_full_order_details_w_shipment,33,carrier_code,character varying,varchar,YES,
+public,vw_invoice_freight_details_tab,1,Job Number,character varying,varchar,YES,
+public,vw_invoice_freight_details_tab,2,Sales Order Number,text,text,YES,
+public,vw_invoice_freight_details_tab,3,Order Type,character varying,varchar,YES,
+public,vw_invoice_freight_details_tab,4,Date Order Placed,text,text,YES,
+public,vw_invoice_freight_details_tab,5,Date Order Closed,text,text,YES,
+public,vw_invoice_freight_details_tab,6,Carrier,character varying,varchar,YES,
+public,vw_invoice_freight_details_tab,7,Carrier Final,text,text,YES,
+public,vw_invoice_freight_details_tab,8,Shipping Actual Cost,numeric,numeric,YES,
+public,vw_invoice_freight_details_tab,9,Original Shipping Actual Cost,numeric,numeric,YES,
+public,vw_invoice_freight_details_tab,10,Original Net Shipping Cost,numeric,numeric,YES,
+public,vw_invoice_freight_details_tab,11,Markup %,numeric,numeric,YES,
+public,vw_invoice_freight_details_tab,12,Third Party Account #,character varying,varchar,YES,
+public,vw_invoice_order_details_tab,1,Job Number,character varying,varchar,YES,
+public,vw_invoice_order_details_tab,2,Sales Order Number,text,text,YES,
+public,vw_invoice_order_details_tab,3,Order Type,character varying,varchar,YES,
+public,vw_invoice_order_details_tab,4,Date Order Placed,text,text,YES,
+public,vw_invoice_order_details_tab,5,Date Order Closed,text,text,YES,
+public,vw_invoice_order_details_tab,6,Carrier,character varying,varchar,YES,
+public,vw_invoice_order_details_tab,7,Product Sku,character varying,varchar,YES,
+public,vw_invoice_order_details_tab,8,Prodcut Name,character varying,varchar,YES,
+public,vw_invoice_order_details_tab,9,Poster Size,character varying,varchar,YES,
+public,vw_invoice_order_details_tab,10,Product Item Type,USER-DEFINED,invoice_items_product_item_type_enum,YES,
+public,vw_invoice_order_details_tab,11,Qty Ordered,integer,int4,YES,
+public,vw_invoice_order_details_tab,12,Qty Shipped,integer,int4,YES,
+public,vw_invoice_order_details_tab,13,Price Unit,numeric,numeric,YES,
+public,vw_invoice_order_details_tab,14,Price Extended,numeric,numeric,YES,
+public,vw_invoice_order_details_tab,15,created_at,timestamp without time zone,timestamp,YES,
+public,vw_job_order_status_printready_counts,1,job_number,character varying,varchar,YES,
+public,vw_job_order_status_printready_counts,2,total_orders,bigint,int8,YES,
+public,vw_job_order_status_printready_counts,3,printready_orders,bigint,int8,YES,
+public,vw_job_order_status_printready_counts,4,all_printready,boolean,bool,YES,
+public,vw_order_details_w_palletization,1,Job Number,character varying,varchar,YES,
+public,vw_order_details_w_palletization,2,Sales Order Number,character varying,varchar,YES,
+public,vw_order_details_w_palletization,3,Order Type,character varying,varchar,YES,
+public,vw_order_details_w_palletization,4,Date Order Placed,timestamp without time zone,timestamp,YES,
+public,vw_order_details_w_palletization,5,Date Order Closed,timestamp without time zone,timestamp,YES,
+public,vw_order_details_w_palletization,6,Carrier,character varying,varchar,YES,
+public,vw_order_details_w_palletization,7,Product Sku,character varying,varchar,YES,
+public,vw_order_details_w_palletization,8,Prodcut Name,character varying,varchar,YES,
+public,vw_order_details_w_palletization,9,Poster Size,character varying,varchar,YES,
+public,vw_order_details_w_palletization,10,Product Item Type,USER-DEFINED,invoice_items_product_item_type_enum,YES,
+public,vw_order_details_w_palletization,11,Qty Ordered,integer,int4,YES,
+public,vw_order_details_w_palletization,12,Qty Shipped,integer,int4,YES,
+public,vw_order_details_w_palletization,13,Price Unit,numeric,numeric,YES,
+public,vw_order_details_w_palletization,14,Price Extended,numeric,numeric,YES,
+public,vw_returns_report,1,Return Date,timestamp without time zone,timestamp,YES,
+public,vw_returns_report,2,Invoice Date,text,text,YES,
+public,vw_returns_report,3,Sales Order,character varying,varchar,YES,
+public,vw_returns_report,4,Carrier,character varying,varchar,YES,
+public,vw_returns_report,5,Return reason,character varying,varchar,YES,
+public,vw_sales_orders_formatted,1,Job Number,character varying,varchar,YES,
+public,vw_sales_orders_formatted,2,Sales Order #,text,text,YES,
+public,vw_sales_orders_formatted,3,Item,text,text,YES,
+public,vw_sales_orders_formatted,4,SKU,text,text,YES,
+public,vw_sales_orders_formatted,5,Size,text,text,YES,
+public,vw_sales_orders_formatted,6,Media,text,text,YES,
+public,vw_sales_orders_formatted,7,Quantity,text,text,YES,
+public,vw_sales_orders_formatted,8,Ship Via,text,text,YES,
+public,vw_sales_orders_formatted,9,Shipping Addressee,text,text,YES,
+public,vw_sales_orders_formatted,10,Shipping Attention,text,text,YES,
+public,vw_sales_orders_formatted,11,Shipping Address 1,text,text,YES,
+public,vw_sales_orders_formatted,12,Shipping Address 2,text,text,YES,
+public,vw_sales_orders_formatted,13,Shipping City,text,text,YES,
+public,vw_sales_orders_formatted,14,Shipping State/Province,text,text,YES,
+public,vw_sales_orders_formatted,15,Shipping Zip,text,text,YES,
+public,vw_sales_orders_formatted,16,Shipping Country,text,text,YES,
+public,vw_sales_orders_formatted,17,Shipping Phone,text,text,YES,
+public,vw_sales_orders_formatted,18,Transaction : Name (Internal Only),text,text,YES,
+public,vw_sales_orders_formatted,19,3rd Party Account #,text,text,YES,
+public,vw_sales_orders_formatted,20,Package Label ID,text,text,YES,
+public,vw_sales_orders_formatted,21,Poster Check Enabeled,text,text,YES,
+public,vw_sales_orders_formatted,22,Tracking Number,character varying,varchar,YES,
+public,vw_sales_orders_formatted,23,Poster Check Code,character varying,varchar,YES,
+public,vw_sales_orders_formatted,24,Transaction ID,text,text,YES,
+public,vw_sales_orders_formatted,25,Weight,text,text,YES,
+public,vw_sales_orders_formatted,26,Custom Item Type (Internal Only),text,text,YES,
+public,vw_sales_orders_formatted,27,Custom Service Type (Internal Only),text,text,YES,
+public,vw_sales_orders_formatted,28,Custom Form,text,text,YES,
+public,vw_sales_orders_insert_and_ship_via,1,Sales Order #,character varying,varchar,YES,
+public,vw_sales_orders_insert_and_ship_via,2,Version,character varying,varchar,YES,
+public,vw_sales_orders_insert_and_ship_via,3,Insert Method,character varying,varchar,YES,
+public,vw_sales_orders_insert_and_ship_via,4,Ship Via,character varying,varchar,YES,
+public,vw_sales_orders_insert_and_ship_via,5,ship_type,text,text,YES,
+public,vw_sales_orders_insert_and_ship_via,6,insert_method,character varying,varchar,YES,
+public,vw_sales_orders_insert_and_ship_via,7,job_number,character varying,varchar,YES,
+public,vw_ups_accessorial_fees,1,Invoice Number,character varying,varchar,YES,
+public,vw_ups_accessorial_fees,2,Invoice Date,date,date,YES,
+public,vw_ups_accessorial_fees,3,Tracking Number,character varying,varchar,YES,
+public,vw_ups_accessorial_fees,4,Adjustment,character varying,varchar,YES,
+public,vw_ups_accessorial_fees,5,Original Address,text,text,YES,
+public,vw_ups_accessorial_fees,6,Corrected Address,text,text,YES,
+public,vw_ups_accessorial_fees,7,Reference Number 1,character varying,varchar,YES,
+public,vw_ups_accessorial_fees,8,Published Charge,numeric,numeric,YES,
+public,vw_ups_accessorial_fees,9,Incentives,numeric,numeric,YES,
+public,vw_ups_accessorial_fees,10,Net Amount Due,numeric,numeric,YES,
+public,vw_ups_accessorial_fees,11,Original Incentives,numeric,numeric,YES,
+public,vw_ups_accessorial_fees,12,Original Net Amount Due,numeric,numeric,YES,
